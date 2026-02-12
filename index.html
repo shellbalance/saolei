@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网页版扫雷</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Minesweeper</h1>
+        <div class="controls">
+            <div class="control-group">
+                <label for="difficulty">难度</label>
+                <select id="difficulty">
+                    <option value="easy">简单 (9x9)</option>
+                    <option value="medium">中等 (16x16)</option>
+                    <option value="hard">困难 (30x16)</option>
+                </select>
+            </div>
+            <div class="status-board">
+                <div class="status-item">
+                    <span class="icon">💣</span>
+                    <span id="bomb-count">10</span>
+                </div>
+                <button id="new-game" class="restart-btn">🔄</button>
+                <div class="status-item">
+                    <span class="icon">⏱️</span>
+                    <span id="timer">0</span>
+                </div>
+            </div>
+        </div>
+        <div id="grid"></div>
+    </div>
+
+    <!-- 游戏结果模态框 -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modal-title">游戏结束</h2>
+            <p id="modal-message">详情...</p>
+            <button id="modal-restart">再玩一次</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

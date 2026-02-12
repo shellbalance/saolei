@@ -1,0 +1,237 @@
+:root {
+    --bg-color: #eef2f5;
+    --card-bg: #ffffff;
+    --primary-color: #4a90e2;
+    --accent-color: #ff6b6b;
+    --text-color: #2c3e50;
+    --cell-closed: #b0bec5;
+    --cell-closed-hover: #cfd8dc;
+    --cell-revealed: #eceff1;
+    --border-radius: 8px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    user-select: none;
+    color: var(--text-color);
+}
+
+.container {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+h1 {
+    margin: 0 0 20px 0;
+    font-weight: 600;
+    color: var(--text-color);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+}
+
+.controls {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.control-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+select {
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    border: 1px solid #ddd;
+    background-color: #f8f9fa;
+    font-family: inherit;
+    color: var(--text-color);
+    cursor: pointer;
+    outline: none;
+}
+
+.status-board {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f9fa;
+    padding: 10px 20px;
+    border-radius: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    min-width: 60px;
+}
+
+.restart-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 2px 5px rgba(74, 144, 226, 0.3);
+}
+
+.restart-btn:hover {
+    transform: rotate(45deg);
+    background-color: #357abd;
+}
+
+.restart-btn:active {
+    transform: scale(0.95) rotate(45deg);
+}
+
+#grid {
+    display: grid;
+    gap: 2px;
+    background-color: #cbd5e0;
+    border: 4px solid #cbd5e0;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    background-color: var(--cell-closed);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.1s;
+    border-radius: 2px;
+}
+
+.cell:hover:not(.revealed):not(.flagged) {
+    background-color: var(--cell-closed-hover);
+}
+
+.cell.revealed {
+    background-color: var(--cell-revealed);
+    cursor: default;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.cell.bomb {
+    background-color: var(--accent-color);
+    animation: shake 0.5s;
+}
+
+.cell.flagged {
+    color: var(--accent-color);
+    font-size: 16px;
+}
+
+/* Number colors */
+.c1 { color: #4285f4; }
+.c2 { color: #34a853; }
+.c3 { color: #ea4335; }
+.c4 { color: #9b51e0; }
+.c5 { color: #f5a623; }
+.c6 { color: #00bcd4; }
+.c7 { color: #2c3e50; }
+.c8 { color: #7f8c8d; }
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.modal.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px 50px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#modal-title {
+    margin: 0 0 10px 0;
+    color: var(--text-color);
+}
+
+#modal-restart {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.2s;
+}
+
+#modal-restart:hover {
+    background-color: #357abd;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
